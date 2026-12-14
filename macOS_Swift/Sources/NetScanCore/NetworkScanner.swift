@@ -14,25 +14,63 @@ public final class NetworkScanner {
 
         let pipe = Pipe()
         proc.standardOutput = pipe
-        proc.standardError = Pipe()
+        proc.standardError = FileHandle.nullDevice
+        proc.standardInput = FileHandle.nullDevice
+
+        let exitSema = DispatchSemaphore(value: 0)
+        proc.terminationHandler = { _ in
+            exitSema.signal()
+        }
+
+        let readHandle = pipe.fileHandleForReading
+        let writeHandle = pipe.fileHandleForWriting
 
         do {
             try proc.run()
         } catch {
+            try? readHandle.close()
+            try? writeHandle.close()
             return ("", -1)
         }
 
-        let deadline = Date().addingTimeInterval(timeout)
-        while proc.isRunning && Date() < deadline {
-            Thread.sleep(forTimeInterval: 0.015)
-        }
-        if proc.isRunning {
-            proc.terminate()
+        // Close parent's copy of write end so EOF arrives immediately when child exits
+        try? writeHandle.close()
+
+        let bufLock = NSLock()
+        var outputData = Data()
+        let readGroup = DispatchGroup()
+        readGroup.enter()
+        DispatchQueue.global(qos: .utility).async {
+            let chunk = readHandle.readDataToEndOfFile()
+            try? readHandle.close()
+            bufLock.lock()
+            outputData = chunk
+            bufLock.unlock()
+            readGroup.leave()
         }
 
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        let out = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) ?? ""
-        return (out, proc.terminationStatus)
+        let waitRes = exitSema.wait(timeout: .now() + timeout)
+        var timedOut = false
+        if waitRes == .timedOut {
+            timedOut = true
+            proc.terminate()
+            if exitSema.wait(timeout: .now() + 0.25) == .timedOut {
+                kill(proc.processIdentifier, SIGKILL)
+                _ = exitSema.wait(timeout: .now() + 0.25)
+            }
+        }
+
+        if proc.isRunning {
+            proc.waitUntilExit()
+        }
+        _ = readGroup.wait(timeout: .now() + 0.3)
+
+        let code: Int32 = timedOut ? -1 : proc.terminationStatus
+        bufLock.lock()
+        let snapshot = outputData
+        bufLock.unlock()
+        let out = String(data: snapshot, encoding: .utf8) ?? String(data: snapshot, encoding: .isoLatin1) ?? ""
+        return (out, code)
     }
 
     // MARK: - Native macOS Interface Detection
@@ -160,7 +198,7 @@ public final class NetworkScanner {
 
     public func pingHost(ip: String) -> (latencyMs: Double?, ttl: Int?) {
         let start = Date()
-        let (out, code) = Self.runCommand("/sbin/ping", arguments: ["-c", "1", "-W", "350", ip], timeout: 1.1)
+        let (out, code) = Self.runCommand("/sbin/ping", arguments: ["-c", "1", "-W", "350", "-t", "1", ip], timeout: 1.4)
         let elapsed = Date().timeIntervalSince(start) * 1000.0
         guard code == 0 else { return (nil, nil) }
         let parsed = NetworkUtils.parsePingOutput(out, fallbackMs: elapsed)
@@ -524,7 +562,7 @@ public final class NetworkScanner {
             hits[interface.ip] = RawHit(ip: interface.ip, latencyMs: 0.1, ttl: 64)
         }
 
-        let maxDiscoveryConcurrency = 48
+        let maxDiscoveryConcurrency = 24
         await withTaskGroup(of: (String, RawHit?).self) { group in
             var iter = targetIPs.makeIterator()
             var completed = 0
