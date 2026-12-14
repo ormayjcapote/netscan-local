@@ -1,10 +1,44 @@
-# NetScan Local v2.0
+<p align="center">
+  <a href="https://ormayjcapote.github.io/netscan-local/">
+    <img src="docs/og-preview.png" alt="NetScan Local v2.0 — LAN & Wi-Fi Network Scanner" width="100%" />
+  </a>
+</p>
 
-**Escáner de red local (LAN Ethernet y Wireless Wi-Fi) multiplataforma sin dependencias externas**  
-**Cross-platform Local Network Scanner (LAN Ethernet & Wireless Wi-Fi) — Zero external dependencies**
+<h1 align="center">NetScan Local v2.0</h1>
 
-Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:ormayjcapote@gmail.com)  
-Apoyar el proyecto / Support via **PayPal**: [Donar con PayPal / Donate via PayPal](https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD)
+<p align="center">
+  <strong>Escáner de red local (LAN Ethernet y Wireless Wi-Fi) multiplataforma sin dependencias externas</strong><br />
+  <strong>Cross-platform Local Network Scanner (LAN Ethernet &amp; Wireless Wi-Fi) — Zero external dependencies</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ormayjcapote/netscan-local?style=flat-square&color=38bdf8&label=Release" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest">
+    <img src="https://img.shields.io/github/downloads/ormayjcapote/netscan-local/total?style=flat-square&color=2dd4bf&label=Downloads" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/ormayjcapote/netscan-local/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/ormayjcapote/netscan-local/ci.yml?branch=main&style=flat-square&label=CI%20Tests" alt="CI Tests" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-34d399?style=flat-square" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6366f1?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Python-3.9%2B%20(Zero%20Deps)-f59e0b?style=flat-square" alt="Python 3.9+" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_Universal.zip"><strong>⬇ Descargar v2.0 (ZIP Universal)</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://ormayjcapote.github.io/netscan-local/"><strong>🌐 Sitio Web Oficial</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/ormayjcapote/netscan-local/releases"><strong>📦 Releases &amp; SHA256</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD"><strong>♥ Donar con PayPal</strong></a>
+</p>
+
+Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:ormayjcapote@gmail.com)
 
 ---
 
