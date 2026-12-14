@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetScan Local v2.0 — Escáner de Red Local (LAN & Wi-Fi)</title>
+<meta name="description" content="Escáner de red local multiplataforma (Windows, macOS y Linux) sin dependencias externas. Descubrimiento en vivo, mDNS/NetBIOS/SSDP, Wake-on-LAN y modo 100% local." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1120%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2720%27 fill=%27none%27 stroke=%27%2338bdf8%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2711%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%272%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%2338bdf8%27/%3E%3Ccircle cx=%2746%27 cy=%2720%27 r=%273.5%27 fill=%27%2334d399%27/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --wifi: #2dd4bf;
+    --btn-text: #0b1120;
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #e2e8f0;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --green: #059669;
+    --wifi: #0d9488;
+    --btn-text: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+  nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; }
+  .pill {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  select, button {
+    font-family: inherit; font-size: 0.88rem; border-radius: 8px; cursor: pointer;
+  }
+  select, button.sec {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; font-weight: 600;
+  }
+  .hero {
+    text-align: center; padding: 64px 0 48px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--wifi));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p {
+    max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem;
+  }
+  .cta-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.96rem;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--btn-text);
+  }
+  .btn-secondary {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  .btn-paypal {
+    background: linear-gradient(135deg, #ffc439, #f59e0b); color: #003087; border: 1px solid rgba(245, 158, 11, 0.55);
+  }
+  .meta-line { font-size: 0.84rem; color: var(--muted); }
+  .section { padding: 36px 0; }
+  .section h2 { font-size: 1.55rem; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+  }
+  .card h3 { font-size: 1.02rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 0.9rem; color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 8px; font-weight: 600;
+  }
+  .tab.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent); }
+  .install-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+  }
+  .install-box ol { padding-left: 20px; color: var(--muted); }
+  .install-box li { margin-bottom: 8px; }
+  pre {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; overflow-x: auto; font-size: 0.86rem; margin-top: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .trust-note {
+    margin-top: 14px; padding: 12px 15px; border-radius: 10px; font-size: 0.85rem;
+    background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--text);
+  }
+  footer {
+    margin-top: 48px; padding: 26px 0 36px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 0.86rem; color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2"/>
+        <circle cx="32" cy="32" r="12" fill="none" stroke="#2dd4bf" stroke-opacity="0.8" stroke-width="2"/>
+        <circle cx="32" cy="32" r="4" fill="#38bdf8"/>
+        <circle cx="46" cy="20" r="3.5" fill="#34d399"/>
+      </svg>
+      <span>NetScan Local</span>
+      <span class="pill">v2.0</span>
+    </div>
+    <div class="nav-actions">
+      <select id="langSel" aria-label="Idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="themeBtn" class="sec" type="button">☀️ Claro</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 id="heroTitle">Descubre cada dispositivo en tu <span>red local LAN & Wi-Fi</span></h1>
+    <p id="heroSub">Aplicación gratuita, de código abierto y sin dependencias externas para Windows, macOS y Linux. Escaneo rápido en tiempo real, mDNS/NetBIOS/SSDP, detección de intrusos, Wake-on-LAN y modo 100% local.</p>
+    <div class="cta-row">
+      <a id="btnDownload" class="btn btn-primary" href="#">⬇ Descargar v2.0 (ZIP Universal)</a>
+      <a id="btnRepo" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+      <a id="btnPaypal" class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD" target="_blank" rel="noopener noreferrer">♥ Donar con PayPal</a>
+    </div>
+    <div class="meta-line" id="metaLine">Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • Licencia MIT • Cero dependencias</div>
+  </section>
+
+  <section class="section">
+    <h2 id="featTitle">Características principales</h2>
+    <div id="featGrid" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2 id="instTitle">Instalación rápida</h2>
+    <div class="tabs" id="osTabs">
+      <button type="button" class="tab active" data-os="win">Windows</button>
+      <button type="button" class="tab" data-os="mac">macOS</button>
+      <button type="button" class="tab" data-os="linux">Linux</button>
+      <button type="button" class="tab" data-os="cli">Terminal / CLI</button>
+    </div>
+    <div class="install-box" id="installBox"></div>
+    <div class="trust-note" id="trustNote"></div>
+  </section>
+
+  <footer>
+    <div>© 2026 <strong>Ormay Jimenez</strong> • <a href="mailto:ormayjcapote@gmail.com">ormayjcapote@gmail.com</a></div>
+    <div>
+      <a id="footReleases" href="#" target="_blank" rel="noopener noreferrer">Releases & SHA256</a> ·
+      <a href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD" target="_blank" rel="noopener noreferrer">PayPal</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const DEFAULT_OWNER = 'ormayjcapote';
+const DEFAULT_REPO = 'netscan-local';
+
+function detectGitHubRepo() {
+  const host = window.location.hostname || '';
+  const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+  if (host.endsWith('.github.io')) {
+    const owner = host.replace('.github.io', '');
+    const repo = pathParts[0] || DEFAULT_REPO;
+    return { owner, repo };
+  }
+  return { owner: DEFAULT_OWNER, repo: DEFAULT_REPO };
+}
+
+const { owner, repo } = detectGitHubRepo();
+const REPO_URL = `https://github.com/${owner}/${repo}`;
+const ZIP_URL = `${REPO_URL}/releases/latest/download/NetScan_Local_Universal.zip`;
+const RELEASES_URL = `${REPO_URL}/releases`;
+
+document.getElementById('btnDownload').href = ZIP_URL;
+document.getElementById('btnRepo').href = REPO_URL;
+document.getElementById('footReleases').href = RELEASES_URL;
+
+const COPY = {
+  es: {
+    heroTitle: 'Descubre cada dispositivo en tu <span>red local LAN & Wi-Fi</span>',
+    heroSub: 'Aplicación gratuita, de código abierto y sin dependencias externas para Windows, macOS y Linux. Escaneo rápido en tiempo real, mDNS/NetBIOS/SSDP, detección de intrusos, Wake-on-LAN y modo 100% local.',
+    btnDownload: '⬇ Descargar v2.0 (ZIP Universal)',
+    btnRepo: 'Ver en GitHub ↗',
+    btnPaypal: '♥ Donar con PayPal',
+    metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • Licencia MIT • Cero dependencias',
+    featTitle: 'Características principales',
+    instTitle: 'Instalación rápida',
+    themeLight: '☀️ Claro',
+    themeDark: '🌙 Oscuro',
+    trustNote: '<strong>Nota de transparencia:</strong> Al ser software gratuito de código abierto sin certificado comercial de Apple/Microsoft, macOS Gatekeeper o Windows SmartScreen pueden mostrar un aviso la primera vez. Puedes auditar el archivo único <code>netscan_local.py</code> y verificar el hash en <code>SHA256SUMS.txt</code>.',
+    features: [
+      ['⚡ Escaneo en vivo y cancelable', 'Muestra los dispositivos conforme aparecen en la tabla, soporta rangos CIDR manuales (hasta /22) y escaneo paralelo de puertos.'],
+      ['🛰️ mDNS, NetBIOS y SSDP', 'Identifica nombres reales de Macs, iPhones, PCs Windows, Smart TVs, impresoras y NAS sin instalar librerías externas.'],
+      ['🛡️ Detección de dispositivos NUEVOS', 'Guarda tu historial local, asigna alias personalizados ("TV Sala", "NAS") y resalta equipos recién conectados a tu red.'],
+      ['🔍 Escaneo profundo y Wake-on-LAN', 'Inspecciona los 65 puertos más usados (o rangos propios), abre paneles web http/https con un clic y enciende PCs por red.'],
+      ['🔒 Privacidad y seguridad', 'Servidor local protegido con token CSRF por sesión, consultas ISP solo por HTTPS y Modo 100% local sin tráfico externo.'],
+      ['🌍 Multiplataforma sin dependencias', 'Funciona en ventana independiente en Windows, macOS y Linux usando únicamente Python 3 estándar, más modo terminal (--cli).']
+    ],
+    install: {
+      win: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Abre la carpeta <code>Windows</code> y haz doble clic en <strong>Iniciar_NetScan_Windows.bat</strong>.</li><li>Si no tienes Python 3, el lanzador intenta instalarlo automáticamente con <code>winget</code>.</li></ol>',
+      mac: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Abre la carpeta <code>macOS</code> y haz doble clic en <strong>Instalar_Mac.command</strong> (o clic derecho → Abrir si Gatekeeper avisa).</li><li>Instalará <strong>NetScan Local.app</strong> en <code>/Applications</code> con icono y firma local.</li></ol>',
+      linux: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Ejecuta al instante o instálalo en tu menú de aplicaciones con icono SVG:</li></ol><pre>./Linux/Iniciar_NetScan_Linux.sh\n# O instalar en el menú:\n./Linux/Instalar_Linux.sh</pre>',
+      cli: '<p style="color:var(--muted);">Usa NetScan Local directamente en terminal en cualquier sistema operativo:</p><pre>python3 netscan_local.py --cli\npython3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline\npython3 netscan_local.py --wol AA:BB:CC:DD:EE:FF</pre>'
+    }
+  },
+  en: {
+    heroTitle: 'Discover every device on your <span>local LAN & Wi-Fi network</span>',
+    heroSub: 'Free, open-source, zero-dependency network scanner for Windows, macOS, and Linux. Fast live scanning, mDNS/NetBIOS/SSDP discovery, new device alerts, Wake-on-LAN, and 100% local privacy mode.',
+    btnDownload: '⬇ Download v2.0 (Universal ZIP)',
+    btnRepo: 'View on GitHub ↗',
+    btnPaypal: '♥ Donate with PayPal',
+    metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • MIT License • Zero dependencies',
+    featTitle: 'Key Features',
+    instTitle: 'Quick Installation',
+    themeLight: '☀️ Light',
+    themeDark: '🌙 Dark',
+    trustNote: '<strong>Transparency note:</strong> Because this is free open-source software without a paid Apple/Microsoft certificate, macOS Gatekeeper or Windows SmartScreen may show a warning on first launch. You can inspect the single-file source <code>netscan_local.py</code> and verify <code>SHA256SUMS.txt</code>.',
+    features: [
+      ['⚡ Fast live & cancellable scan', 'Streams devices into the table as they are discovered, supports manual CIDR ranges (up to /22) and parallel port scanning.'],
+      ['🛰️ mDNS, NetBIOS & SSDP', 'Resolves real hostnames for Macs, iPhones, Windows PCs, Smart TVs, printers, and NAS servers using pure Python stdlib.'],
+      ['🛡️ NEW device detection', 'Keeps local history, lets you assign custom aliases ("Living Room TV", "NAS"), and highlights newly joined devices.'],
+      ['🔍 Deep Port Scan & Wake-on-LAN', 'Run on-demand Top 65 or custom port scans, open http/https web UIs in one click, and wake LAN computers remotely.'],
+      ['🔒 Privacy & security first', 'Hardened localhost API with per-session CSRF token, HTTPS-only ISP lookup, and a 100% Local mode toggle.'],
+      ['🌍 Zero-dependency cross-platform', 'Runs in a standalone desktop window on Windows, macOS, and Linux using only standard Python 3, plus full CLI mode.']
+    ],
+    install: {
+      win: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Open the <code>Windows</code> folder and double-click <strong>Iniciar_NetScan_Windows.bat</strong>.</li><li>If Python 3 is missing, the launcher installs it automatically via <code>winget</code>.</li></ol>',
+      mac: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Open the <code>macOS</code> folder and double-click <strong>Instalar_Mac.command</strong> (or right-click → Open if Gatekeeper warns).</li><li>Installs <strong>NetScan Local.app</strong> into <code>/Applications</code> with icon and local signature.</li></ol>',
+      linux: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Launch immediately or install into your desktop menu with an SVG icon:</li></ol><pre>./Linux/Iniciar_NetScan_Linux.sh\n# Or install desktop shortcut:\n./Linux/Instalar_Linux.sh</pre>',
+      cli: '<p style="color:var(--muted);">Run NetScan Local directly from any terminal:</p><pre>python3 netscan_local.py --cli\npython3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline\npython3 netscan_local.py --wol AA:BB:CC:DD:EE:FF</pre>'
+    }
+  }
+};
+
+let lang = 'es';
+let theme = 'dark';
+let activeOs = 'win';
+
+function render() {
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('heroTitle').innerHTML = c.heroTitle;
+  document.getElementById('heroSub').textContent = c.heroSub;
+  document.getElementById('btnDownload').textContent = c.btnDownload;
+  document.getElementById('btnRepo').textContent = c.btnRepo;
+  document.getElementById('btnPaypal').textContent = c.btnPaypal;
+  document.getElementById('metaLine').textContent = c.metaLine;
+  document.getElementById('featTitle').textContent = c.featTitle;
+  document.getElementById('instTitle').textContent = c.instTitle;
+  document.getElementById('trustNote').innerHTML = c.trustNote;
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? c.themeLight : c.themeDark;
+  document.getElementById('featGrid').innerHTML = c.features
+    .map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`)
+    .join('');
+  document.getElementById('installBox').innerHTML = c.install[activeOs];
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.os === activeOs));
+}
+
+document.getElementById('langSel').addEventListener('change', (e) => { lang = e.target.value; render(); });
+document.getElementById('themeBtn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; render(); });
+document.getElementById('osTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab[data-os]');
+  if (!b) return;
+  activeOs = b.dataset.os;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
