@@ -203,7 +203,8 @@
     <h1 id="heroTitle">Descubre cada dispositivo en tu <span>red local LAN & Wi-Fi</span></h1>
     <p id="heroSub">Aplicación gratuita, de código abierto y sin dependencias externas para Windows, macOS y Linux. Escaneo rápido en tiempo real, mDNS/NetBIOS/SSDP, detección de intrusos, Wake-on-LAN y modo 100% local.</p>
     <div class="cta-row">
-      <a id="btnDownload" class="btn btn-primary" href="#">⬇ Descargar v2.0 (ZIP Universal)</a>
+      <a id="btnDownloadDmg" class="btn btn-primary" href="#"> Descargar macOS (.dmg)</a>
+      <a id="btnDownload" class="btn btn-secondary" href="#">⬇ ZIP Universal (Win / Mac / Linux)</a>
       <a id="btnRepo" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
       <a id="btnPaypal" class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD" target="_blank" rel="noopener noreferrer">♥ Donar con PayPal</a>
     </div>
@@ -253,9 +254,11 @@ function detectGitHubRepo() {
 
 const { owner, repo } = detectGitHubRepo();
 const REPO_URL = `https://github.com/${owner}/${repo}`;
+const DMG_URL = `${REPO_URL}/releases/latest/download/NetScan_Local_v2.0.0_macOS.dmg`;
 const ZIP_URL = `${REPO_URL}/releases/latest/download/NetScan_Local_Universal.zip`;
 const RELEASES_URL = `${REPO_URL}/releases`;
 
+document.getElementById('btnDownloadDmg').href = DMG_URL;
 document.getElementById('btnDownload').href = ZIP_URL;
 document.getElementById('btnRepo').href = REPO_URL;
 document.getElementById('footReleases').href = RELEASES_URL;
@@ -264,7 +267,8 @@ const COPY = {
   es: {
     heroTitle: 'Descubre cada dispositivo en tu <span>red local LAN & Wi-Fi</span>',
     heroSub: 'Aplicación gratuita, de código abierto y sin dependencias externas para Windows, macOS y Linux. Escaneo rápido en tiempo real, mDNS/NetBIOS/SSDP, detección de intrusos, Wake-on-LAN y modo 100% local.',
-    btnDownload: '⬇ Descargar v2.0 (ZIP Universal)',
+    btnDownloadDmg: ' Descargar macOS (.dmg)',
+    btnDownload: '⬇ ZIP Universal (Win / Mac / Linux)',
     btnRepo: 'Ver en GitHub ↗',
     btnPaypal: '♥ Donar con PayPal',
     metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • Licencia MIT • Cero dependencias',
@@ -283,7 +287,7 @@ const COPY = {
     ],
     install: {
       win: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Abre la carpeta <code>Windows</code> y haz doble clic en <strong>Iniciar_NetScan_Windows.bat</strong>.</li><li>Si no tienes Python 3, el lanzador intenta instalarlo automáticamente con <code>winget</code>.</li></ol>',
-      mac: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Abre la carpeta <code>macOS</code> y haz doble clic en <strong>Instalar_Mac.command</strong> (o clic derecho → Abrir si Gatekeeper avisa).</li><li>Instalará <strong>NetScan Local.app</strong> en <code>/Applications</code> con icono y firma local.</li></ol>',
+      mac: '<ol><li><strong>Recomendado:</strong> descarga <strong>NetScan_Local_v2.0.0_macOS.dmg</strong>, ábrelo y arrastra <strong>NetScan Local.app</strong> a <strong>Applications</strong>.</li><li>Si macOS Gatekeeper muestra un aviso la primera vez, haz clic derecho sobre la app → <strong>Abrir</strong> (o ejecuta <code>xattr -cr "/Applications/NetScan Local.app"</code>).</li><li>Alternativa ZIP: descomprime <code>NetScan_Local_Universal.zip</code> y ejecuta <code>macOS/Instalar_Mac.command</code>.</li></ol>',
       linux: '<ol><li>Descarga y descomprime <strong>NetScan_Local_Universal.zip</strong>.</li><li>Ejecuta al instante o instálalo en tu menú de aplicaciones con icono SVG:</li></ol><pre>./Linux/Iniciar_NetScan_Linux.sh\n# O instalar en el menú:\n./Linux/Instalar_Linux.sh</pre>',
       cli: '<p style="color:var(--muted);">Usa NetScan Local directamente en terminal en cualquier sistema operativo:</p><pre>python3 netscan_local.py --cli\npython3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline\npython3 netscan_local.py --wol AA:BB:CC:DD:EE:FF</pre>'
     }
@@ -291,7 +295,8 @@ const COPY = {
   en: {
     heroTitle: 'Discover every device on your <span>local LAN & Wi-Fi network</span>',
     heroSub: 'Free, open-source, zero-dependency network scanner for Windows, macOS, and Linux. Fast live scanning, mDNS/NetBIOS/SSDP discovery, new device alerts, Wake-on-LAN, and 100% local privacy mode.',
-    btnDownload: '⬇ Download v2.0 (Universal ZIP)',
+    btnDownloadDmg: ' Download macOS (.dmg)',
+    btnDownload: '⬇ Universal ZIP (Win / Mac / Linux)',
     btnRepo: 'View on GitHub ↗',
     btnPaypal: '♥ Donate with PayPal',
     metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • MIT License • Zero dependencies',
@@ -310,7 +315,7 @@ const COPY = {
     ],
     install: {
       win: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Open the <code>Windows</code> folder and double-click <strong>Iniciar_NetScan_Windows.bat</strong>.</li><li>If Python 3 is missing, the launcher installs it automatically via <code>winget</code>.</li></ol>',
-      mac: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Open the <code>macOS</code> folder and double-click <strong>Instalar_Mac.command</strong> (or right-click → Open if Gatekeeper warns).</li><li>Installs <strong>NetScan Local.app</strong> into <code>/Applications</code> with icon and local signature.</li></ol>',
+      mac: '<ol><li><strong>Recommended:</strong> download <strong>NetScan_Local_v2.0.0_macOS.dmg</strong>, open it, and drag <strong>NetScan Local.app</strong> into <strong>Applications</strong>.</li><li>If macOS Gatekeeper warns on first launch, right-click the app → <strong>Open</strong> (or run <code>xattr -cr "/Applications/NetScan Local.app"</code>).</li><li>ZIP alternative: extract <code>NetScan_Local_Universal.zip</code> and run <code>macOS/Instalar_Mac.command</code>.</li></ol>',
       linux: '<ol><li>Download and extract <strong>NetScan_Local_Universal.zip</strong>.</li><li>Launch immediately or install into your desktop menu with an SVG icon:</li></ol><pre>./Linux/Iniciar_NetScan_Linux.sh\n# Or install desktop shortcut:\n./Linux/Instalar_Linux.sh</pre>',
       cli: '<p style="color:var(--muted);">Run NetScan Local directly from any terminal:</p><pre>python3 netscan_local.py --cli\npython3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline\npython3 netscan_local.py --wol AA:BB:CC:DD:EE:FF</pre>'
     }
@@ -327,6 +332,7 @@ function render() {
   document.documentElement.setAttribute('data-theme', theme);
   document.getElementById('heroTitle').innerHTML = c.heroTitle;
   document.getElementById('heroSub').textContent = c.heroSub;
+  document.getElementById('btnDownloadDmg').textContent = c.btnDownloadDmg;
   document.getElementById('btnDownload').textContent = c.btnDownload;
   document.getElementById('btnRepo').textContent = c.btnRepo;
   document.getElementById('btnPaypal').textContent = c.btnPaypal;
