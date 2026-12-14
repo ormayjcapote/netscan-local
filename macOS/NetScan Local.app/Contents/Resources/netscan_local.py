@@ -1916,9 +1916,22 @@ HTML_PAGE = r"""<!DOCTYPE html>
   }
   .kpi {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px;
+    min-width: 0; overflow: hidden;
   }
   .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi .value { font-size: 1.4rem; font-weight: 700; margin-top: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kpi .value {
+    font-size: 1.4rem; font-weight: 700; margin-top: 3px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+  }
+  .kpi-isp .kpi-isp-val {
+    display: block; font-size: 0.96rem; line-height: 1.3;
+    max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+  }
+  .kpi-isp .kpi-isp-meta {
+    font-size: 0.74rem; line-height: 1.35; color: var(--muted); margin-top: 4px;
+    max-width: 100%; overflow-wrap: anywhere; word-break: break-word; white-space: normal;
+  }
   .progress-wrap {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 11px 15px; margin-bottom: 14px; display: none;
@@ -2086,10 +2099,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="kpi"><div class="label" id="lblKpiCidr">Subred escaneada</div><div class="value mono" style="font-size:1.1rem;" id="kpiCidr">—</div></div>
     <div class="kpi"><div class="label" id="lblKpiPorts">Puertos abiertos</div><div class="value" id="kpiPorts">—</div></div>
     <div class="kpi"><div class="label" id="lblKpiTime">Tiempo</div><div class="value" id="kpiTime">—</div></div>
-    <div class="kpi">
+    <div class="kpi kpi-isp">
       <div class="label" id="lblKpiIsp">Proveedor de Internet (ISP)</div>
-      <div class="value" style="font-size:1.0rem;line-height:1.3;" id="kpiIsp">—</div>
-      <div class="mono" style="font-size:0.75rem;color:var(--muted);margin-top:3px;" id="kpiIspMeta"></div>
+      <div class="value kpi-isp-val" id="kpiIsp">—</div>
+      <div class="mono kpi-isp-meta" id="kpiIspMeta"></div>
     </div>
   </div>
 
@@ -2574,16 +2587,23 @@ function renderIsp() {
   const meta = document.getElementById('kpiIspMeta');
   if (offlineMode || (ispData && ispData.offline_mode)) {
     el.textContent = t('ispPrivacy');
+    el.title = '';
     meta.textContent = '';
+    meta.title = '';
     return;
   }
   if (!ispData) return;
   if (ispData.ok === 'true' && ispData.isp) {
+    const metaText = [ispData.public_ip, ispData.asn, ispData.location].filter(Boolean).join(' • ');
     el.textContent = ispData.isp;
-    meta.textContent = [ispData.public_ip, ispData.asn, ispData.location].filter(Boolean).join(' • ');
+    el.title = ispData.isp;
+    meta.textContent = metaText;
+    meta.title = metaText;
   } else {
     el.textContent = t('ispOffline');
+    el.title = '';
     meta.textContent = '';
+    meta.title = '';
   }
 }
 
