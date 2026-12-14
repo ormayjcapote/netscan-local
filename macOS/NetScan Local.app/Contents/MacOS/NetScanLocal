@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+RES_DIR="$(cd "$DIR/../Resources" && pwd)"
+SCRIPT="$RES_DIR/netscan_local.py"
+
+PYTHON_BIN=""
+for candidate in \
+  "/opt/homebrew/bin/python3" \
+  "/usr/local/bin/python3" \
+  "/Library/Frameworks/Python.framework/Versions/Current/bin/python3" \
+  "/usr/bin/python3" \
+  "$(command -v python3 2>/dev/null || true)"; do
+  if [[ -n "$candidate" && -x "$candidate" ]]; then
+    # Validar que no sea el stub de macOS sin Command Line Tools
+    if "$candidate" --version >/dev/null 2>&1; then
+      PYTHON_BIN="$candidate"
+      break
+    fi
+  fi
+done
+
+if [[ -z "$PYTHON_BIN" ]]; then
+  osascript -e 'display dialog "No se encontró un Python 3 funcional en tu Mac. Instala Python 3 (python.org, Homebrew o xcode-select --install) para ejecutar NetScan Local." buttons {"Aceptar"} default button 1 with icon stop with title "NetScan Local"'
+  exit 1
+fi
+
+exec "$PYTHON_BIN" "$SCRIPT" --port 8765
