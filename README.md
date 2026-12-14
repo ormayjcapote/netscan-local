@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_v2.0.0_macOS.dmg"><strong> Descargar macOS (.dmg)</strong></a>
+  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_v2.0.0_macOS.dmg"><strong> Descargar macOS Nativa Swift (.dmg)</strong></a>
   &nbsp;•&nbsp;
   <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_Universal.zip"><strong>⬇ Descargar v2.0 (ZIP Universal)</strong></a>
   &nbsp;•&nbsp;
@@ -62,8 +62,8 @@ Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:or
 3. Si Python 3 no está instalado, el lanzador intentará instalarlo automáticamente con `winget`.
 
 #### macOS (Intel `x86_64` y Apple Silicon `arm64`)
-1. **Instalador nativo (recomendado):** descarga **`NetScan_Local_v2.0.0_macOS.dmg`**, ábrelo y arrastra **`NetScan Local.app`** a **`Applications`**. *(Si macOS Gatekeeper muestra un aviso la primera vez, clic derecho > Abrir o ejecuta `xattr -cr "/Applications/NetScan Local.app"`.)*
-2. **Alternativa ZIP:** descomprime `NetScan_Local_Universal.zip`, abre la carpeta `macOS` y haz doble clic en **`Instalar_Mac.command`**.
+1. **App nativa en Swift + SwiftUI (recomendada, sin Python):** descarga **`NetScan_Local_v2.0.0_macOS.dmg`** (binario universal `arm64` + `x86_64`), ábrelo y arrastra **`NetScan Local.app`** a **`Applications`**. *(Si macOS Gatekeeper muestra un aviso la primera vez, clic derecho > Abrir o ejecuta `xattr -cr "/Applications/NetScan Local.app"`.)* Código fuente Swift disponible en `macOS_Swift/`.
+2. **Alternativa Python ZIP:** descomprime `NetScan_Local_Universal.zip`, abre la carpeta `macOS` y haz doble clic en **`Instalar_Mac.command`**.
 
 #### Linux (Arch Linux, Ubuntu, Debian, Fedora)
 1. Descomprime `NetScan_Local_Universal.zip`.

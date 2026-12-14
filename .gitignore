@@ -16,3 +16,7 @@ Thumbs.db
 # Datos locales temporales
 .netscan_data/
 *.tmp
+
+# Swift build artifacts
+macOS_Swift/.build/
+macOS_Swift/.swiftc_build/
