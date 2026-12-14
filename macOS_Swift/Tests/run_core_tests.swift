@@ -111,6 +111,21 @@ struct CoreTestRunner {
         expect(secondScan[0].alias == "Pi-Hole" && !secondScan[0].isNew && secondScan[1].isNew, "alias + NEW detection")
         print("  [ok] testAliasPersistenceAndNewDeviceDetection")
 
-        print("ALL 8 SWIFT CORE TEST SUITES PASSED!")
+        // 9. Regression test: concurrent ping timeouts must never crash
+        let scanner = NetworkScanner()
+        let stressGroup = DispatchGroup()
+        for i in 1...16 {
+            stressGroup.enter()
+            DispatchQueue.global(qos: .userInitiated).async {
+                let res = scanner.pingHost(ip: "192.0.2.\(i)")
+                expect(res.latencyMs == nil, "unreachable RFC5737 IP 192.0.2.\(i) returns nil without crashing")
+                stressGroup.leave()
+            }
+        }
+        stressGroup.wait()
+        _ = scanner.detectInterfaces(includeVirtual: true)
+        print("  [ok] testConcurrentPingTimeoutsAndInterfacesNoCrash")
+
+        print("ALL 9 SWIFT CORE TEST SUITES PASSED!")
     }
 }
