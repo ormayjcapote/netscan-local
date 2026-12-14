@@ -1,0 +1,34 @@
+NetScan Local v2.0 — Versión Universal (Windows, macOS y Linux)
+Creada por Ormay Jimenez (ormayjcapote@gmail.com)
+Donaciones PayPal: https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD
+============================================================
+
+Novedades v2.0:
+- Descubrimiento más rápido con resultados en tiempo real y botón Cancelar.
+- Resolución de nombres mDNS (.local), NetBIOS (Windows/Samba) y pistas SSDP/UPnP.
+- Base de fabricantes MAC (OUI) ampliada, MAC local detectada y soporte multilingüe en Windows.
+- Historial local con detección de dispositivos NUEVOS y alias personalizados.
+- Escaneo profundo de puertos (Top 65 o rango personalizado), enlaces web directos y Wake-on-LAN.
+- Rango CIDR manual, ordenación por columnas, chips de filtro rápido y Modo 100% local (sin consultas ISP).
+- Seguridad reforzada con token CSRF de sesión y persistencia real de preferencias.
+
+1. WINDOWS (10 / 11):
+   - Descomprime el ZIP.
+   - Abre la carpeta "Windows" y haz doble clic en "Iniciar_NetScan_Windows.bat".
+   - Inicia sin ventana negra de consola (usando pyw/pythonw). Si falta Python 3, intenta instalarlo con winget.
+
+2. macOS (Intel x86_64 y Apple Silicon):
+   - Descomprime el ZIP.
+   - Abre la carpeta "macOS" y haz doble clic en "Instalar_Mac.command"
+     (si Gatekeeper avisa por no tener firma de Apple, clic derecho > Abrir).
+   - Instalará "NetScan Local.app" en /Applications con su icono y firma local.
+
+3. LINUX (Arch Linux, Ubuntu, Debian, Fedora, etc.):
+   - Descomprime el ZIP.
+   - Ejecuta: ./Linux/Iniciar_NetScan_Linux.sh
+   - O instálalo con icono en tu menú de aplicaciones con: ./Linux/Instalar_Linux.sh
+
+Modo terminal (cualquier sistema):
+   python3 netscan_local.py --cli
+   python3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline
+   python3 netscan_local.py --wol AA:BB:CC:DD:EE:FF

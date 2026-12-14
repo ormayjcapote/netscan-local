@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netscan-local"
+version = "2.0.0"
+description = "Escáner de red local (LAN y Wireless/Wi-Fi) multiplataforma sin dependencias externas"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Ormay Jimenez", email = "ormayjcapote@gmail.com" },
+]
+keywords = ["network", "scanner", "lan", "wifi", "arp", "mdns", "netbios", "wol", "port-scanner"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://ormayjcapote.github.io/netscan-local/"
+Repository = "https://github.com/ormayjcapote/netscan-local"
+Issues = "https://github.com/ormayjcapote/netscan-local/issues"
+Donate = "https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD"
+
+[project.scripts]
+netscan-local = "netscan_local:main"
+
+[tool.setuptools]
+py-modules = ["netscan_local"]

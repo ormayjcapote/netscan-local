@@ -1,0 +1,61 @@
+# NetScan Local v2.0
+
+**Escáner de red local (LAN Ethernet y Wireless Wi-Fi) multiplataforma sin dependencias externas**  
+**Cross-platform Local Network Scanner (LAN Ethernet & Wireless Wi-Fi) — Zero external dependencies**
+
+Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:ormayjcapote@gmail.com)  
+Apoyar el proyecto / Support via **PayPal**: [Donar con PayPal / Donate via PayPal](https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD)
+
+---
+
+## Español
+
+### Características principales (v2.0)
+- **Detección automática de redes LAN y Wireless (Wi-Fi):** muestra tu IP, MAC local, subred real, gateway predeterminado, SSID Wi-Fi y filtro opcional para interfaces virtuales (Docker, VPN, bridges).
+- **Escaneo rápido en tiempo real y cancelable:** muestra los dispositivos en la tabla conforme se descubren, permite cancelar en curso y admite **rango CIDR manual** (hasta `/22`).
+- **Descubrimiento enriquecido (100% Python stdlib):** combina ICMP multilingüe, sondas TCP, tabla ARP, **mDNS/Bonjour (`.local`)**, **NetBIOS (Windows/Samba)** y **SSDP/UPnP**, junto a una base ampliada de fabricantes MAC (OUI) y estimación de SO/tipo de dispositivo.
+- **Historial y control de dispositivos:** detecta automáticamente dispositivos **NUEVOS** en escaneos posteriores, permite asignar **alias personalizados** persistentes, realizar **escaneo profundo de puertos** (Top 65 o personalizados), abrir servicios web con un clic (`http`/`https`) y enviar paquetes **Wake-on-LAN (WoL)**.
+- **Privacidad y seguridad:** servidor local protegido con token de sesión CSRF y validación de `Host`/`Origin`, consultas ISP solo por **HTTPS** y **Modo 100% local** para operar sin tráfico externo.
+- **Interfaz personalizable:** ventana independiente con preferencias persistentes, tema **Claro / Oscuro**, idioma **ES / EN**, ordenación por columnas, chips de filtro rápido, exportación **CSV / JSON** y modo consola (`--cli`).
+
+### Instalación y uso por sistema operativo
+
+#### Windows (10 / 11)
+1. Descomprime `NetScan_Local_Universal.zip`.
+2. Abre la carpeta `Windows` y haz doble clic en **`Iniciar_NetScan_Windows.bat`** (usa `pyw`/`pythonw` sin dejar consola abierta).
+3. Si Python 3 no está instalado, el lanzador intentará instalarlo automáticamente con `winget`.
+
+#### macOS (Intel `x86_64` y Apple Silicon `arm64`)
+1. Descomprime `NetScan_Local_Universal.zip`.
+2. Abre la carpeta `macOS` y haz doble clic en **`Instalar_Mac.command`** *(si macOS muestra aviso de seguridad, clic derecho > Abrir)*.
+3. Copiará `NetScan Local.app` a `/Applications` con su icono, firma local (`codesign`) y verificación real de Python 3.
+
+#### Linux (Arch Linux, Ubuntu, Debian, Fedora)
+1. Descomprime `NetScan_Local_Universal.zip`.
+2. Ejecuta `./Linux/Iniciar_NetScan_Linux.sh` para abrirla al instante, o `./Linux/Instalar_Linux.sh` para instalarla con icono SVG en tu menú de aplicaciones.
+
+#### Modo terminal (cualquier sistema)
+```bash
+python3 netscan_local.py --cli
+python3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline
+python3 netscan_local.py --wol AA:BB:CC:DD:EE:FF
+```
+
+---
+
+## English
+
+### Key Features (v2.0)
+- **Automatic LAN & Wireless (Wi-Fi) detection:** displays local IP, MAC address, real subnet CIDR, default gateway, Wi-Fi SSID, and an optional toggle for virtual interfaces (Docker, VPN, bridges).
+- **Fast live streaming & cancellable scans:** streams discovered devices directly into the table, supports mid-scan cancellation, and allows **manual CIDR ranges** (up to `/22`).
+- **Rich zero-dependency discovery:** combines multilingual ICMP ping, TCP probes, ARP table, **mDNS/Bonjour (`.local`)**, **NetBIOS (Windows/Samba)**, and **SSDP/UPnP**, backed by an expanded MAC OUI vendor table and OS/device classification.
+- **Device tracking & quick actions:** highlights **NEW** devices across scans, supports persistent custom **aliases**, on-demand **deep port scans** (Top 65 or custom ranges), clickable `http`/`https` service links, and **Wake-on-LAN (WoL)**.
+- **Privacy & security:** local API hardened with per-session CSRF tokens and `Host`/`Origin` checks, **HTTPS-only** ISP detection, and a **100% Local mode** toggle to disable external requests.
+- **Customizable UI:** standalone window with persistent preferences, **Light / Dark** theme, **ES / EN** switcher, sortable columns, quick filter chips, **CSV / JSON** export, and enhanced CLI mode.
+
+### CLI Mode (any OS)
+```bash
+python3 netscan_local.py --cli
+python3 netscan_local.py --cli --cidr 192.168.1.0/24 --offline
+python3 netscan_local.py --wol AA:BB:CC:DD:EE:FF
+```
