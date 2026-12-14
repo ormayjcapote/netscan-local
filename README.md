@@ -29,6 +29,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_v2.0.0_macOS.dmg"><strong> Descargar macOS (.dmg)</strong></a>
+  &nbsp;•&nbsp;
   <a href="https://github.com/ormayjcapote/netscan-local/releases/latest/download/NetScan_Local_Universal.zip"><strong>⬇ Descargar v2.0 (ZIP Universal)</strong></a>
   &nbsp;•&nbsp;
   <a href="https://ormayjcapote.github.io/netscan-local/"><strong>🌐 Sitio Web Oficial</strong></a>
@@ -60,9 +62,8 @@ Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:or
 3. Si Python 3 no está instalado, el lanzador intentará instalarlo automáticamente con `winget`.
 
 #### macOS (Intel `x86_64` y Apple Silicon `arm64`)
-1. Descomprime `NetScan_Local_Universal.zip`.
-2. Abre la carpeta `macOS` y haz doble clic en **`Instalar_Mac.command`** *(si macOS muestra aviso de seguridad, clic derecho > Abrir)*.
-3. Copiará `NetScan Local.app` a `/Applications` con su icono, firma local (`codesign`) y verificación real de Python 3.
+1. **Instalador nativo (recomendado):** descarga **`NetScan_Local_v2.0.0_macOS.dmg`**, ábrelo y arrastra **`NetScan Local.app`** a **`Applications`**. *(Si macOS Gatekeeper muestra un aviso la primera vez, clic derecho > Abrir o ejecuta `xattr -cr "/Applications/NetScan Local.app"`.)*
+2. **Alternativa ZIP:** descomprime `NetScan_Local_Universal.zip`, abre la carpeta `macOS` y haz doble clic en **`Instalar_Mac.command`**.
 
 #### Linux (Arch Linux, Ubuntu, Debian, Fedora)
 1. Descomprime `NetScan_Local_Universal.zip`.
