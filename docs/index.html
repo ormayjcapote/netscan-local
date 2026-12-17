@@ -52,7 +52,8 @@
   }
 }
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1120%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2720%27 fill=%27none%27 stroke=%27%2338bdf8%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2711%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%272%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%2338bdf8%27/%3E%3Ccircle cx=%2746%27 cy=%2720%27 r=%273.5%27 fill=%27%2334d399%27/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" href="app-icon.png" />
+<link rel="apple-touch-icon" href="app-icon.png" />
 <style>
   :root {
     --bg: #0b1120;
@@ -167,6 +168,13 @@
     margin-top: 14px; padding: 12px 15px; border-radius: 10px; font-size: 0.85rem;
     background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--text);
   }
+  .shots-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .shots-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .shot-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: hidden;
+  }
+  .shot-card img { width: 100%; height: auto; border-radius: 9px; display: block; }
+  .shot-card figcaption { margin-top: 10px; font-size: 0.84rem; color: var(--muted); text-align: center; }
   footer {
     margin-top: 48px; padding: 26px 0 36px; border-top: 1px solid var(--border);
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
@@ -180,13 +188,7 @@
 <div class="wrap">
   <nav>
     <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 64 64">
-        <rect width="64" height="64" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
-        <circle cx="32" cy="32" r="21" fill="none" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2"/>
-        <circle cx="32" cy="32" r="12" fill="none" stroke="#2dd4bf" stroke-opacity="0.8" stroke-width="2"/>
-        <circle cx="32" cy="32" r="4" fill="#38bdf8"/>
-        <circle cx="46" cy="20" r="3.5" fill="#34d399"/>
-      </svg>
+      <img src="app-icon.png" alt="NetScan Local Icon" width="40" height="40" style="display:block;border-radius:9px;" />
       <span>NetScan Local</span>
       <span class="pill">v2.0</span>
     </div>
@@ -209,6 +211,26 @@
       <a id="btnPaypal" class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&no_recurring=0&item_name=NetScan+Local&currency_code=USD" target="_blank" rel="noopener noreferrer">♥ Donar con PayPal</a>
     </div>
     <div class="meta-line" id="metaLine">Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • Licencia MIT • Cero dependencias</div>
+  </section>
+
+  <section class="section">
+    <h2 id="shotsTitle">Capturas de pantalla</h2>
+    <div class="shots-grid">
+      <figure class="shot-card">
+        <img src="screenshots/macos-dark.png" alt="NetScan Local v2.0 — macOS Native SwiftUI (Dark Mode)" loading="lazy" />
+        <figcaption id="shotCap1">App nativa macOS (SwiftUI) — Modo oscuro, detección de dispositivos nuevos, puertos clicables y cuadro ISP</figcaption>
+      </figure>
+      <div class="shots-sub">
+        <figure class="shot-card">
+          <img src="screenshots/macos-light.png" alt="NetScan Local v2.0 — Light Mode (EN)" loading="lazy" />
+          <figcaption id="shotCap2">Modo claro e interfaz bilingüe (ES / EN)</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="screenshots/deep-scan.png" alt="NetScan Local v2.0 — Deep Port Scan" loading="lazy" />
+          <figcaption id="shotCap3">Escaneo profundo de puertos (Top 76 o rangos personalizados)</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="section">
@@ -273,6 +295,10 @@ const COPY = {
     btnPaypal: '♥ Donar con PayPal',
     metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • Licencia MIT • Cero dependencias',
     featTitle: 'Características principales',
+    shotsTitle: 'Capturas de pantalla',
+    shotCap1: 'App nativa macOS (SwiftUI) — Modo oscuro, detección de dispositivos nuevos, puertos clicables y cuadro ISP',
+    shotCap2: 'Modo claro e interfaz bilingüe (ES / EN)',
+    shotCap3: 'Escaneo profundo de puertos (Top 76 o rangos personalizados)',
     instTitle: 'Instalación rápida',
     themeLight: '☀️ Claro',
     themeDark: '🌙 Oscuro',
@@ -301,6 +327,10 @@ const COPY = {
     btnPaypal: '♥ Donate with PayPal',
     metaLine: 'Windows 10/11 • macOS (Intel & Apple Silicon) • Linux • MIT License • Zero dependencies',
     featTitle: 'Key Features',
+    shotsTitle: 'Screenshots',
+    shotCap1: 'Native macOS SwiftUI app — Dark mode, NEW device alerts, clickable web ports & ISP card',
+    shotCap2: 'Light mode & bilingual UI (ES / EN)',
+    shotCap3: 'Deep port scan (Top 76 ports or custom ranges)',
     instTitle: 'Quick Installation',
     themeLight: '☀️ Light',
     themeDark: '🌙 Dark',
@@ -338,6 +368,10 @@ function render() {
   document.getElementById('btnPaypal').textContent = c.btnPaypal;
   document.getElementById('metaLine').textContent = c.metaLine;
   document.getElementById('featTitle').textContent = c.featTitle;
+  document.getElementById('shotsTitle').textContent = c.shotsTitle;
+  document.getElementById('shotCap1').textContent = c.shotCap1;
+  document.getElementById('shotCap2').textContent = c.shotCap2;
+  document.getElementById('shotCap3').textContent = c.shotCap3;
   document.getElementById('instTitle').textContent = c.instTitle;
   document.getElementById('trustNote').innerHTML = c.trustNote;
   document.getElementById('themeBtn').textContent = theme === 'dark' ? c.themeLight : c.themeDark;
