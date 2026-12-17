@@ -44,6 +44,27 @@ Creada por / Created by **Ormay Jimenez** — [ormayjcapote@gmail.com](mailto:or
 
 ---
 
+## Capturas de pantalla / Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/macos-dark.png" alt="NetScan Local v2.0 — Native macOS SwiftUI (Dark Mode)" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="60%" align="center">
+      <img src="docs/screenshots/macos-light.png" alt="NetScan Local v2.0 — Light Mode (EN)" width="100%" /><br />
+      <sub><strong>Modo Claro (EN/ES) / Light Mode</strong> — Interfaces LAN &amp; Wi-Fi, filtros y exportación CSV/JSON</sub>
+    </td>
+    <td width="40%" align="center">
+      <img src="docs/screenshots/deep-scan.png" alt="NetScan Local v2.0 — Deep Port Scan" width="100%" /><br />
+      <sub><strong>Escaneo profundo de puertos / Deep Port Scan</strong> — Top 76 puertos o rangos propios con acceso web directo</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Español
 
 ### Características principales (v2.0)
