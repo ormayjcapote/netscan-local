@@ -4,29 +4,51 @@ import NetScanCore
 
 struct RadarLogoView: View {
     let size: CGFloat
-    var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-                .fill(Color(red: 0.04, green: 0.07, blue: 0.13))
-                .overlay(
-                    RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-                        .stroke(Color.cyan.opacity(0.45), lineWidth: 1.5)
-                )
-            Circle()
-                .stroke(Color.cyan.opacity(0.65), lineWidth: 1.5)
-                .padding(size * 0.18)
-            Circle()
-                .stroke(Color.teal.opacity(0.85), lineWidth: 1.3)
-                .padding(size * 0.32)
-            Circle()
-                .fill(Color.cyan)
-                .frame(width: size * 0.14, height: size * 0.14)
-            Circle()
-                .fill(Color.green)
-                .frame(width: size * 0.12, height: size * 0.12)
-                .offset(x: size * 0.22, y: -size * 0.18)
+
+    private var loadedIcon: NSImage? {
+        if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "png"),
+           let img = NSImage(contentsOf: url) {
+            return img
         }
-        .frame(width: size, height: size)
+        if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+           let img = NSImage(contentsOf: url) {
+            return img
+        }
+        return nil
+    }
+
+    var body: some View {
+        if let icon = loadedIcon {
+            Image(nsImage: icon)
+                .resizable()
+                .interpolation(.high)
+                .antialiased(true)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: size * 1.18, height: size * 1.18)
+        } else {
+            ZStack {
+                RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                    .fill(Color(red: 0.04, green: 0.07, blue: 0.13))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                            .stroke(Color.cyan.opacity(0.45), lineWidth: 1.5)
+                    )
+                Circle()
+                    .stroke(Color.cyan.opacity(0.65), lineWidth: 1.5)
+                    .padding(size * 0.18)
+                Circle()
+                    .stroke(Color.teal.opacity(0.85), lineWidth: 1.3)
+                    .padding(size * 0.32)
+                Circle()
+                    .fill(Color.cyan)
+                    .frame(width: size * 0.14, height: size * 0.14)
+                Circle()
+                    .fill(Color.green)
+                    .frame(width: size * 0.12, height: size * 0.12)
+                    .offset(x: size * 0.22, y: -size * 0.18)
+            }
+            .frame(width: size, height: size)
+        }
     }
 }
 
